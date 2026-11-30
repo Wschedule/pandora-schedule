@@ -7,7 +7,7 @@
 <meta property="og:description" content="天堂W 首領聯合拾取班表">
 <style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>法利昂拾取班表</title>
-<meta name="description" content="天堂W 首領聯合拾取班表（2026/11/2–11/29 主盟模式）">
+<meta name="description" content="天堂W 首領聯合拾取班表（2026/11/30–12/27 主盟模式）">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap">
@@ -439,7 +439,7 @@ footer p { margin: 0; padding-top: 16px; border-top: 1px solid var(--rule); font
       <button type="button" id="lang-zh" data-lang="zh" lang="zh-Hant" aria-pressed="true">中文</button>
       <button type="button" id="lang-ko" data-lang="ko" lang="ko" aria-pressed="false">한국어</button>
     </div>
-    <span class="range num">2026 / 11/2 – 11/29</span>
+    <span class="range num">2026 / 11/30 – 12/27</span>
     <span data-t="tz">時間皆為台灣時間 · 韓國時間 +1 小時</span>
   </div>
 </header>
@@ -503,16 +503,16 @@ footer p { margin: 0; padding-top: 16px; border-top: 1px solid var(--rule); font
 
 <script>
 (function () {
-  // 2026/11 主盟模式（README §3.4）：由 tools/schedule_nov.py 產生
-  var START = Date.UTC(2026, 10, 2);
+  // 2026/12 主盟模式（README §3.4）：由 tools/schedule_dec.py 產生，直接接續 11/29
+  var START = Date.UTC(2026, 10, 30);
   var NDAYS = 28;
   var WEEKS = [
-    { daily: ["02", "03", "01", "01", "01", "02", "03"], world: ["01", "01", "01", "01", "03", "02", "02", "03"] },
-    { daily: ["01", "01", "01", "02", "03", "01", "01"], world: ["02", "01", "01", "01", "01", "03", "03", "01"] },
-    { daily: ["01", "02", "03", "01", "01", "01", "02"], world: ["01", "01", "01", "02", "03", "01", "01", "01"] },
-    { daily: ["03", "01", "01", "01", "02", "03", "01"], world: ["02", "03", "01", "01", "01", "02", "03", "01"] }
+    { daily: ["01", "01", "02", "03", "01", "01", "01"], world: ["01", "01", "02", "03", "01", "01", "01", "02"] },
+    { daily: ["02", "03", "01", "01", "01", "02", "03"], world: ["03", "01", "01", "01", "02", "03", "01", "01"] },
+    { daily: ["01", "01", "01", "02", "03", "01", "01"], world: ["01", "02", "03", "01", "01", "01", "02", "03"] },
+    { daily: ["01", "02", "03", "01", "01", "01", "02"], world: ["01", "01", "01", "02", "03", "01", "01", "01"] }
   ];
-  // 11 月的分流（§2）：01 拿 3 份、02 ×1、03 ×1
+  // 12 月的分流（§2，沿用 11 月）：01 拿 3 份、02 ×1、03 ×1
   var CYCLE = ["01", "01", "01", "02", "03"];
   var GROUPS = [
     { code: "01", zh: "主盟 · 3 份", ko: "주맹 · 3몫" },
@@ -611,9 +611,9 @@ footer p { margin: 0; padding-top: 16px; border-top: 1px solid var(--rule); font
       rule: "主盟在同一個世界，所以由主盟拾取大部分。每隻首領分 5 份：<span class=\"num\">01</span> 拿 3 份，<span class=\"num\">02</span>、<span class=\"num\">03</span> 各 1 份。一輪的順序是 <span class=\"num\">01 → 01 → 01 → 02 → 03</span>。傲塔／樂園每天走一格；世界首領是照星期時間的順序一隻一隻發下去，發完一週接著下一週繼續，所以每週不一樣。",
       patternLabel: "一輪 5 格",
       tallyTitle: "分配統計",
-      tallyHead: ["團", "本週<br>傲塔/樂園", "本週<br>世界首領", "三週<br>傲塔/樂園", "三週<br>世界首領"],
+      tallyHead: function (n) { return ["團", "本週<br>傲塔/樂園", "本週<br>世界首領", n + " 週合計<br>傲塔/樂園", n + " 週合計<br>世界首領"]; },
       tallyNote: "傲塔/樂園以「天」計；世界首領以「隻」計，雙龍兩天分開算。",
-      footer: "2026/11 班表（11/2–11/29）。這個月的分流：01 主盟（3 份）、02 和 03 各 1 份；其他分流這個月不列入。11/16 起世界首領改用正確排法（照星期時間順序發、跨週接續）；11/2–11/15 是已經執行過的舊排法，保留原樣。試算表裡底比斯、提卡爾同一列，這裡照出現日拆成兩列。時間照官方指南「每週首領日程說明」的變更日程，**2026/11/04 改版後**（指南寫韓國時間，這裡減 1 小時）。夢幻樂園對應指南的水／火／地／風精靈王。"
+      footer: "2026/12 班表（11/30–12/27），直接接續 11/29。分流沿用 11 月：01 主盟（3 份）、02 和 03 各 1 份；其他分流這個月不列入。世界首領照星期時間順序一隻一隻發、跨週接著發（11/30 那週從一輪的第 2 格開始）；傲塔／樂園每天走一格（11/30 是第 2 格）。試算表裡底比斯、提卡爾同一列，這裡照出現日拆成兩列。時間照官方指南「每週首領日程說明」的變更日程，**2026/11/04 改版後**（指南寫韓國時間，這裡減 1 小時）。夢幻樂園對應指南的水／火／地／風精靈王；競技場首領照指南的完整名單，標「競技場／不列入」。"
     },
     ko: {
       doc: "파푸리온 루팅 순번표",
@@ -631,7 +631,7 @@ footer p { margin: 0; padding-top: 16px; border-top: 1px solid var(--rule); font
       copyFail: "자동 복사에 실패했습니다. 다른 브라우저로 시도해 주세요",
       week: "주간 일정",
       weeks: "주 선택",
-      tab: function (k) { return "11월 " + (k + 1) + "주"; },
+      tab: function (k) { return (new Date(START + (k * 7 + 6) * 864e5).getUTCMonth() + 1) + "월 " + (k + 1) + "주"; },
       caption: "각 칸은 그날 루팅 담당 팀",
       wdn: "월화수목금토일",
       wdPrefix: "",
@@ -668,9 +668,9 @@ footer p { margin: 0; padding-top: 16px; border-top: 1px solid var(--rule); font
       rule: "주맹이 같은 월드에 있어 주맹이 대부분을 루팅합니다. 모든 보스는 5몫으로 나눕니다: <span class=\"num\">01</span> 3몫, <span class=\"num\">02</span>·<span class=\"num\">03</span> 각 1몫. 한 바퀴 순서는 <span class=\"num\">01 → 01 → 01 → 02 → 03</span>. 오만/낙원은 하루에 한 칸씩, 월드 보스는 요일·시간 순서대로 한 마리씩 나눠 주고 다음 주에 이어서 계속합니다.",
       patternLabel: "한 바퀴 5칸",
       tallyTitle: "배분 통계",
-      tallyHead: ["팀", "이번 주<br>오만/낙원", "이번 주<br>월드 보스", "3주 합계<br>오만/낙원", "3주 합계<br>월드 보스"],
+      tallyHead: function (n) { return ["팀", "이번 주<br>오만/낙원", "이번 주<br>월드 보스", n + "주 합계<br>오만/낙원", n + "주 합계<br>월드 보스"]; },
       tallyNote: "오만/낙원은 일수, 월드 보스는 마리 수 기준. 드레이크 킹은 두 요일을 따로 셉니다.",
-      footer: "2026년 11월 일정 (11/2–11/29). 이번 달 분류: 01 주맹(3몫), 02·03 각 1몫; 다른 분류는 이번 달 제외입니다. 11/16부터 월드 보스는 올바른 방식(요일·시간 순서대로 배분, 주 단위로 이어서)으로 바뀌었고, 11/2–11/15는 이미 진행된 기존 배분을 그대로 둡니다. 스프레드시트에서는 오시리스와 제브레퀴가 한 줄이지만 여기서는 출현 요일별로 나눴습니다. 시간은 공식 가이드 「주간 보스 일정」의 변경 일정 기준이며 **2026/11/04 업데이트 이후** 시간입니다. 몽환의 낙원은 가이드의 물·불·땅·바람의 대정령입니다."
+      footer: "2026년 12월 일정 (11/30–12/27). 11/29에서 그대로 이어집니다. 분류는 11월과 동일: 01 주맹(3몫), 02·03 각 1몫; 다른 분류는 이번 달 제외입니다. 월드 보스는 요일·시간 순서대로 한 마리씩 배분하고 주 단위로 이어서 배분합니다(11/30 주는 5칸 중 2번째 칸부터). 오만의 탑·낙원은 매일 한 칸씩 이동합니다(11/30이 2번째 칸). 스프레드시트에서는 오시리스와 제브레퀴가 한 줄이지만 여기서는 출현 요일별로 나눴습니다. 시간은 공식 가이드 「주간 보스 일정」의 변경 일정 기준이며 **2026/11/04 업데이트 이후** 시간입니다. 몽환의 낙원은 가이드의 물·불·땅·바람의 대정령이고, 아레나 보스는 가이드 전체 목록 기준으로 「아레나/제외」로 표시합니다."
     }
   };
 
@@ -794,7 +794,7 @@ footer p { margin: 0; padding-top: 16px; border-top: 1px solid var(--rule); font
     pat.innerHTML = CYCLE.map(function (s, k) {
       return '<span class="chip" data-g="' + s + '"><small>' + (k + 1) + "</small>" + s + "</span>";
     }).join("");
-    document.querySelector("#tally thead").innerHTML = "<tr>" + t.tallyHead.map(function (h, k) {
+    document.querySelector("#tally thead").innerHTML = "<tr>" + t.tallyHead(WEEKS.length).map(function (h, k) {
       return "<th" + (k === 3 ? ' class="grp"' : "") + ">" + h + "</th>";
     }).join("") + "</tr>";
 
