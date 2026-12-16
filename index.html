@@ -6,8 +6,8 @@
 <meta property="og:title" content="潘朵拉拾取班表">
 <meta property="og:description" content="天堂W 首領聯合拾取班表">
 <style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>法利昂拾取班表</title>
-<meta name="description" content="天堂W 首領聯合拾取班表（2026/11/30–12/27 主盟模式）">
+<title>林德拜爾拾取班表</title>
+<meta name="description" content="天堂W 首領聯合拾取班表（2026/12/14–2027/1/10，聯合 2/3、KR 1/3）">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap">
@@ -31,6 +31,7 @@
   --g0607: #7B4CCF;
   --g08: #7E5A3A;
   --g09: #4B8A2A;
+  --gKR: #0E7C8A;
 
   --f-display: "Noto Serif TC", "Noto Serif KR", "Songti TC", "PMingLiU", serif;
   --f-body: "Noto Sans TC", "Noto Sans KR", "Microsoft JhengHei", "PingFang TC", "Malgun Gothic", system-ui, sans-serif;
@@ -86,6 +87,7 @@ button { font: inherit; color: inherit; }
 [data-g="06+07"] { --g: var(--g0607); }
 [data-g="08"] { --g: var(--g08); }
 [data-g="09"] { --g: var(--g09); }
+[data-g="KR"] { --g: var(--gKR); }
 
 /* ---------- header ---------- */
 .top {
@@ -428,7 +430,7 @@ footer p { margin: 0; padding-top: 16px; border-top: 1px solid var(--rule); font
 <body>
 <headerclass="wrap top">
   <div>
-    <p class="eyebrow" data-t="eyebrow">天堂W · 法利昂 · 首領聯合拾取</p>
+    <p class="eyebrow" data-t="eyebrow">天堂W · 林德拜爾 · 首領聯合拾取</p>
     <div class="title-row">
       <h1 data-t="title">拾取班表</h1>
       <span class="stamp" data-t="stamp">正式版<br>已確認</span>
@@ -439,7 +441,7 @@ footer p { margin: 0; padding-top: 16px; border-top: 1px solid var(--rule); font
       <button type="button" id="lang-zh" data-lang="zh" lang="zh-Hant" aria-pressed="true">中文</button>
       <button type="button" id="lang-ko" data-lang="ko" lang="ko" aria-pressed="false">한국어</button>
     </div>
-    <span class="range num">2026 / 11/30 – 12/27</span>
+    <span class="range num">2026 / 12/14 – 2027 / 1/10</span>
     <span data-t="tz">時間皆為台灣時間 · 韓國時間 +1 小時</span>
   </div>
 </header>
@@ -503,21 +505,23 @@ footer p { margin: 0; padding-top: 16px; border-top: 1px solid var(--rule); font
 
 <script>
 (function () {
-  // 2026/12 主盟模式（README §3.4）：由 tools/schedule_dec.py 產生，直接接續 11/29
-  var START = Date.UTC(2026, 10, 30);
+  // 2026/12 第二版（README §3.5）：聯合 2/3、KR 1/3，由 tools/schedule_dec2.py 產生
+  // 12/14、12/15 是 12/16 改分法以前跑完的，保留 schedule_dec.py 原本排的
+  var START = Date.UTC(2026, 11, 14);
   var NDAYS = 28;
   var WEEKS = [
-    { daily: ["01", "01", "02", "03", "01", "01", "01"], world: ["01", "01", "02", "03", "01", "01", "01", "02"] },
-    { daily: ["02", "03", "01", "01", "01", "02", "03"], world: ["03", "01", "01", "01", "02", "03", "01", "01"] },
-    { daily: ["01", "01", "01", "02", "03", "01", "01"], world: ["01", "02", "03", "01", "01", "01", "02", "03"] },
-    { daily: ["01", "02", "03", "01", "01", "01", "02"], world: ["01", "01", "01", "02", "03", "01", "01", "01"] }
+    { daily: ["01", "01", "01", "KR", "01", "01", "KR"], world: ["01", "01", "KR", "01", "01", "KR", "02", "03"] },
+    { daily: ["02", "03", "KR", "01", "01", "KR", "01"], world: ["KR", "01", "01", "KR", "01", "02", "KR", "03"] },
+    { daily: ["02", "KR", "03", "01", "KR", "01", "01"], world: ["01", "KR", "01", "01", "KR", "02", "03", "KR"] },
+    { daily: ["KR", "02", "03", "KR", "01", "01", "KR"], world: ["01", "01", "KR", "01", "02", "KR", "03", "01"] }
   ];
-  // 12 月的分流（§2，沿用 11 月）：01 拿 3 份、02 ×1、03 ×1
-  var CYCLE = ["01", "01", "01", "02", "03"];
+  // 一輪 15 格 = 大輪「我們 → KR → 我們」× 5，我們的 10 格照 01 01 01 02 03 跑 2 圈
+  var CYCLE = ["01", "KR", "01", "01", "KR", "02", "03", "KR", "01", "01", "KR", "01", "02", "KR", "03"];
   var GROUPS = [
-    { code: "01", zh: "主盟 · 3 份", ko: "주맹 · 3몫" },
-    { code: "02", zh: "1 份", ko: "1몫" },
-    { code: "03", zh: "1 份", ko: "1몫" }
+    { code: "01", zh: "我們 · 3 份", ko: "우리 · 3몫" },
+    { code: "02", zh: "我們 · 1 份", ko: "우리 · 1몫" },
+    { code: "03", zh: "我們 · 1 份", ko: "우리 · 1몫" },
+    { code: "KR", zh: "韓國方 · 1/3", ko: "한국 · 1/3" }
   ];
   // world units: order matches WEEKS[].world; wd 0 = Mon; t = Taiwan time
   // Korean names from the official 09/09 KR update note; row names from the sheet
@@ -559,8 +563,8 @@ footer p { margin: 0; padding-top: 16px; border-top: 1px solid var(--rule); font
 
   var T = {
     zh: {
-      doc: "法利昂拾取班表",
-      eyebrow: "天堂W · 法利昂 · 首領聯合拾取",
+      doc: "林德拜爾拾取班表",
+      eyebrow: "天堂W · 林德拜爾 · 首領聯合拾取",
       title: "拾取班表",
       stamp: "正式版<br>已確認",
       tz: "時間皆為台灣時間 · 韓國時間 +1 小時",
@@ -608,16 +612,16 @@ footer p { margin: 0; padding-top: 16px; border-top: 1px solid var(--rule); font
       mineDaily: "傲塔1-10、樂園+火龍窟 全天",
       mineDailySub: function (f) { return f("19:00") + "–" + f("19:45") + " 傲塔 · " + f("20:30") + " 火龍窟，樂園 " + f("12:00") + " · " + f("23:00"); },
       ruleTitle: "怎麼輪的",
-      rule: "主盟在同一個世界，所以由主盟拾取大部分。每隻首領分 5 份：<span class=\"num\">01</span> 拿 3 份，<span class=\"num\">02</span>、<span class=\"num\">03</span> 各 1 份。一輪的順序是 <span class=\"num\">01 → 01 → 01 → 02 → 03</span>。傲塔／樂園每天走一格；世界首領是照星期時間的順序一隻一隻發下去，發完一週接著下一週繼續，所以每週不一樣。",
+      rule: "聯合和 KR 一起分配：<span class=\"num\">我們 2/3</span>、<span class=\"num\">KR 1/3</span>，大輪的順序是「我們 → KR → 我們」。我們這邊還是 5 格一輪：<span class=\"num\">01</span> 拿 3 份，<span class=\"num\">02</span>、<span class=\"num\">03</span> 各 1 份。兩層合起來就是下面這條 <span class=\"num\">15</span> 格的輪。傲塔／樂園每天走一格；世界首領照星期時間的順序一隻一隻發下去，發完一週接著下一週繼續，所以每週不一樣。",
       patternLabel: "一輪 5 格",
       tallyTitle: "分配統計",
       tallyHead: function (n) { return ["團", "本週<br>傲塔/樂園", "本週<br>世界首領", n + " 週合計<br>傲塔/樂園", n + " 週合計<br>世界首領"]; },
       tallyNote: "傲塔/樂園以「天」計；世界首領以「隻」計，雙龍兩天分開算。",
-      footer: "2026/12 班表（11/30–12/27），直接接續 11/29。分流沿用 11 月：01 主盟（3 份）、02 和 03 各 1 份；其他分流這個月不列入。世界首領照星期時間順序一隻一隻發、跨週接著發（11/30 那週從一輪的第 2 格開始）；傲塔／樂園每天走一格（11/30 是第 2 格）。試算表裡底比斯、提卡爾同一列，這裡照出現日拆成兩列。時間照官方指南「每週首領日程說明」的變更日程，**2026/11/04 改版後**（指南寫韓國時間，這裡減 1 小時）。夢幻樂園對應指南的水／火／地／風精靈王；競技場首領照指南的完整名單，標「競技場／不列入」。"
+      footer: "2026/12 班表（12/14–2027/1/10）。**12/16（三）起**改成聯合和 KR 一起分配：我們 2/3、KR 1/3，大輪「我們 → KR → 我們」；我們這邊還是 01 拿 3 份、02 和 03 各 1 份。12/14、12/15 在改分法以前已經跑完，保留原本排的（傲塔／樂園 01、12/15 冰之女皇 01）。兩條線都從 12/16 重新從一輪的第 1 格開始：世界首領照星期時間順序一隻一隻發、跨週接著發，傲塔／樂園每天走一格。試算表裡底比斯、提卡爾同一列，這裡照出現日拆成兩列。時間照官方指南「每週首領日程說明」的變更日程，**2026/11/04 改版後**（指南寫韓國時間，這裡減 1 小時）。夢幻樂園對應指南的水／火／地／風精靈王；競技場首領照指南的完整名單，標「競技場／不列入」。"
     },
     ko: {
-      doc: "파푸리온 루팅 순번표",
-      eyebrow: "리니지W · 파푸리온 · 보스 연합 루팅",
+      doc: "린드비오르 루팅 순번표",
+      eyebrow: "리니지W · 린드비오르 · 보스 연합 루팅",
       title: "루팅 순번표",
       stamp: "확정본<br>확인 완료",
       tz: "모든 시간은 한국 시간 · 대만은 1시간 느림",
@@ -631,7 +635,7 @@ footer p { margin: 0; padding-top: 16px; border-top: 1px solid var(--rule); font
       copyFail: "자동 복사에 실패했습니다. 다른 브라우저로 시도해 주세요",
       week: "주간 일정",
       weeks: "주 선택",
-      tab: function (k) { return (new Date(START + (k * 7 + 6) * 864e5).getUTCMonth() + 1) + "월 " + (k + 1) + "주"; },
+      tab: function (k) { return (k + 1) + "주차"; },
       caption: "각 칸은 그날 루팅 담당 팀",
       wdn: "월화수목금토일",
       wdPrefix: "",
@@ -665,12 +669,12 @@ footer p { margin: 0; padding-top: 16px; border-top: 1px solid var(--rule); font
       mineDaily: "오만1~10층, 몽환의 낙원/마토르/피닉스 종일",
       mineDailySub: function (f) { return f("19:00") + "–" + f("19:45") + " 오만 · " + f("20:30") + " 화룡굴, 낙원 " + f("12:00") + " · " + f("23:00"); },
       ruleTitle: "순번 규칙",
-      rule: "주맹이 같은 월드에 있어 주맹이 대부분을 루팅합니다. 모든 보스는 5몫으로 나눕니다: <span class=\"num\">01</span> 3몫, <span class=\"num\">02</span>·<span class=\"num\">03</span> 각 1몫. 한 바퀴 순서는 <span class=\"num\">01 → 01 → 01 → 02 → 03</span>. 오만/낙원은 하루에 한 칸씩, 월드 보스는 요일·시간 순서대로 한 마리씩 나눠 주고 다음 주에 이어서 계속합니다.",
+      rule: "연합과 KR이 함께 나눕니다: <span class=\"num\">우리 2/3</span>, <span class=\"num\">KR 1/3</span>, 큰 바퀴 순서는 「우리 → KR → 우리」. 우리 쪽은 여전히 5칸 한 바퀴: <span class=\"num\">01</span> 3몫, <span class=\"num\">02</span>·<span class=\"num\">03</span> 각 1몫. 두 층을 합치면 아래 <span class=\"num\">15</span>칸 한 바퀴가 됩니다. 오만/낙원은 하루에 한 칸씩, 월드 보스는 요일·시간 순서대로 한 마리씩 나눠 주고 다음 주에 이어서 계속합니다.",
       patternLabel: "한 바퀴 5칸",
       tallyTitle: "배분 통계",
       tallyHead: function (n) { return ["팀", "이번 주<br>오만/낙원", "이번 주<br>월드 보스", n + "주 합계<br>오만/낙원", n + "주 합계<br>월드 보스"]; },
       tallyNote: "오만/낙원은 일수, 월드 보스는 마리 수 기준. 드레이크 킹은 두 요일을 따로 셉니다.",
-      footer: "2026년 12월 일정 (11/30–12/27). 11/29에서 그대로 이어집니다. 분류는 11월과 동일: 01 주맹(3몫), 02·03 각 1몫; 다른 분류는 이번 달 제외입니다. 월드 보스는 요일·시간 순서대로 한 마리씩 배분하고 주 단위로 이어서 배분합니다(11/30 주는 5칸 중 2번째 칸부터). 오만의 탑·낙원은 매일 한 칸씩 이동합니다(11/30이 2번째 칸). 스프레드시트에서는 오시리스와 제브레퀴가 한 줄이지만 여기서는 출현 요일별로 나눴습니다. 시간은 공식 가이드 「주간 보스 일정」의 변경 일정 기준이며 **2026/11/04 업데이트 이후** 시간입니다. 몽환의 낙원은 가이드의 물·불·땅·바람의 대정령이고, 아레나 보스는 가이드 전체 목록 기준으로 「아레나/제외」로 표시합니다."
+      footer: "2026년 12월 일정 (12/14–2027/1/10). **12/16(수)부터** 연합과 KR이 함께 나눕니다: 우리 2/3, KR 1/3, 큰 바퀴는 「우리 → KR → 우리」. 우리 쪽은 그대로 01이 3몫, 02·03이 각 1몫입니다. 12/14·12/15는 방식이 바뀌기 전에 이미 진행되어 기존 배분을 그대로 두었습니다(오만/낙원 01, 12/15 얼음 여왕 01). 두 줄 모두 12/16부터 한 바퀴의 1번째 칸에서 다시 시작합니다: 월드 보스는 요일·시간 순서대로 한 마리씩, 주 단위로 이어서 배분하고, 오만의 탑·낙원은 매일 한 칸씩 이동합니다. 스프레드시트에서는 오시리스와 제브레퀴가 한 줄이지만 여기서는 출현 요일별로 나눴습니다. 시간은 공식 가이드 「주간 보스 일정」의 변경 일정 기준이며 **2026/11/04 업데이트 이후** 시간입니다. 몽환의 낙원은 가이드의 물·불·땅·바람의 대정령이고, 아레나 보스는 가이드 전체 목록 기준으로 「아레나/제외」로 표시합니다."
     }
   };
 
